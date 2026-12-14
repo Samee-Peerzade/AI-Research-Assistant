@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef0ff, #f5f0ff, #eaf6ff);
+            color: #252b45;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 25px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            display: inline-block;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e5e7ff;
+            color: #5146b8;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            color: #302b78;
+            font-size: 34px;
+            margin: 8px 0;
+        }
+
+        .header p {
+            color: #707795;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .chat-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(62, 55, 130, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .chat-box h2 {
+            color: #37317e;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .helper-text {
+            color: #858ba3;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 17px;
+            border: 1.5px solid #dfe1f5;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+            outline: none;
+            transition: 0.3s;
+            background: #fafaff;
+        }
+
+        textarea:focus {
+            border-color: #7167dc;
+            box-shadow: 0 0 0 4px rgba(113, 103, 220, 0.12);
+            background: white;
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #6256d9, #8172ed);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 14px rgba(98, 86, 217, 0.25);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(98, 86, 217, 0.3);
+        }
+
+        button:disabled {
+            background: #a9a5d5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .clear-button {
+            background: #eef0ff;
+            color: #5146b8;
+            box-shadow: none;
+            border: 1px solid #dcdafa;
+        }
+
+        .clear-button:hover {
+            background: #e1dfff;
+            box-shadow: none;
+        }
+
+        .status {
+            margin-top: 18px;
+            color: #5c62a1;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .loading {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 14px;
+            background: #f0efff;
+            border-radius: 10px;
+            color: #5146b8;
+            font-size: 14px;
+        }
+
+        .spinner {
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+            border: 3px solid #d9d5ff;
+            border-top: 3px solid #6256d9;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .answer-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f6f5ff, #f0f8ff);
+            border: 1px solid #e5e3ff;
+            border-radius: 14px;
+            display: none;
+        }
+
+        .answer-box h3 {
+            color: #37317e;
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        #answer {
+            color: #444b65;
+            font-size: 15px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .sources {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #deddf2;
+            font-size: 14px;
+            color: #5146b8;
+        }
+
+        .source-item {
+            margin: 10px 0;
+            padding: 11px 13px;
+            background: white;
+            border: 1px solid #e8e7f7;
+            border-radius: 8px;
+            color: #626982;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #9298ad;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .chat-box {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+        }
+
+            .history-box {
+                margin-top: 25px;
+                padding: 22px;
+                background: #ffffff;
+                border: 1px solid #e5e3ff;
+                border-radius: 14px;
+        }
+
+            .history-box h3 {
+                color: #37317e;
+                margin-top: 0;
+        }
+
+            .history-item {
+                padding: 12px 14px;
+                margin-top: 10px;
+                background: #f5f4ff;
+                border-radius: 9px;
+                color: #5146b8;
+                cursor: pointer;
+                font-size: 14px;
+                transition: 0.2s;
+        }
+
+            .history-item:hover {
+                background: #e9e7ff;
+            }
+
+            .empty-history {
+                color: #9298ad;
+                font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="logo">🤖</div>
+            <br>
+            <span class="tag">AI POWERED RESEARCH</span>
+            <h1>AI Research Assistant</h1>
+            <p>Your personal AI assistant for exploring documents.<br>
+            Ask questions and discover answers from your PDF knowledge base.</p>
+        </div>
+
+        <div class="chat-box">
+
+            <h2>✨ Ask Your AI Assistant</h2>
+            <p class="helper-text">
+                Enter a question below. Your assistant will search your uploaded PDF documents.
+            </p>
+
+            <textarea
+                id="question"
+                placeholder="Example: What is an AI agent?"
+            ></textarea>
+
+            
+
+            <div class="button-group">
+                <button id="askButton" onclick="askQuestion()">
+                    ✨ Ask AI
+                </button>
+
+                <button class="clear-button" onclick="clearChat()">
+                    🗑️ Clear Chat
+                </button>
+            </div>
+
+            <p id="status" class="status"></p>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <span>Searching your documents and generating an answer...</span>
+            </div>
+
+            <div id="answerBox" class="answer-box">
+
+                <h3>💡 AI Generated Answer</h3>
+
+                <p id="answer"></p>
+
+                <div class="sources">
+                    <strong>📚 Reference Documents</strong>
+                    <div id="sources"></div>
+                </div>
+
+            </div>
+
+            <div class="history-box">
+
+                <h3>🕘 Recent Questions</h3>
+
+                <div id="historyList">
+                    <p class="empty-history">
+                    Your previous questions will appear here.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Built with Python, FastAPI, OpenAI and Retrieval-Augmented Generation (RAG)
+        </div>
+
+    </div>
+
+    <script>
+
+        let conversationHistory = [];
+        async function askQuestion() {
+
+            const questionInput = document.getElementById("question");
+            const askButton = document.getElementById("askButton");
+            const status = document.getElementById("status");
+            const answerBox = document.getElementById("answerBox");
+            const loading = document.getElementById("loading");
+
+            const question = questionInput.value.trim();
+
+            if (!question) {
+                status.textContent = "Please enter a question.";
+                return;
+            }
+
+            askButton.disabled = true;
+            askButton.textContent = "Thinking...";
+            status.textContent = "";
+            loading.style.display = "flex";
+            answerBox.style.display = "none";
+
+            try {
+
+                const response = await fetch("/ask", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        question: question
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Something went wrong.");
+                }
+
+                document.getElementById("answer").textContent = data.answer;
+
+                const sourcesContainer = document.getElementById("sources");
+                sourcesContainer.innerHTML = "";
+
+                data.sources.forEach(source => {
+
+                    const sourceItem = document.createElement("div");
+                    sourceItem.className = "source-item";
+
+                    sourceItem.textContent =
+                        "📄 " + source.document + " — Page " + source.page;
+
+                    sourcesContainer.appendChild(sourceItem);
+
+                });
+
+                answerBox.style.display = "block";
+
+                // Save this conversation
+                conversationHistory.unshift({
+                    question: question,
+                    answer: data.answer,
+                    sources: data.sources
+            });
+
+            // Update the history section
+            displayHistory();
+
+                status.textContent = "✓ Answer generated successfully!";
+
+            } catch (error) {
+
+                status.textContent = "Error: " + error.message;
+
+            } finally {
+
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                askButton.disabled = false;
+                askButton.textContent = "✨ Ask AI";
+                loading.style.display = "none";
+
+            }
+        }
+
+        function clearChat() {
+
+            document.getElementById("question").value = "";
+
+            document.getElementById("answer").textContent = "";
+
+            document.getElementById("sources").innerHTML = "";
+
+            document.getElementById("answerBox").style.display = "none";
+
+            document.getElementById("status").textContent = "";
+
+            document.getElementById("loading").style.display = "none";
+        }
+
+
+
+
+        function displayHistory() {
+
+            const historyList = document.getElementById("historyList");
+
+            historyList.innerHTML = "";
+
+            if (conversationHistory.length === 0) {
+                historyList.innerHTML =
+                '<p class="empty-history">Your previous questions will appear here.</p>';
+            return;
+            }
+
+            conversationHistory.forEach((item, index) => {
+
+            const historyItem = document.createElement("div");
+
+            historyItem.className = "history-item";
+
+            historyItem.textContent = "💬 " + item.question;
+
+            historyItem.onclick = function () {
+            showPreviousAnswer(index);
+        };
+
+            historyList.appendChild(historyItem);
+
+    });
+}
+
+        function showPreviousAnswer(index) {
+
+            const item = conversationHistory[index];
+
+            document.getElementById("question").value = item.question;
+
+            document.getElementById("answer").textContent = item.answer;
+
+            const sourcesContainer = document.getElementById("sources");
+
+            sourcesContainer.innerHTML = "";
+
+            item.sources.forEach(source => {
+
+            const sourceItem = document.createElement("div");
+
+            sourceItem.className = "source-item";
+
+            sourceItem.textContent =
+            "📄 " + source.document + " — Page " + source.page;
+
+            sourcesContainer.appendChild(sourceItem);
+
+        });
+
+        document.getElementById("answerBox").style.display = "block";
+
+        document.getElementById("status").textContent =
+        "Previous answer restored successfully!";
+
+}
+    </script>
+
+</body>
+</html>
+
+</html>
+
+
