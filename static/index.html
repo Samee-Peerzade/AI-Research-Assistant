@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +6,7 @@
     <title>AI Research Assistant</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -30,11 +27,7 @@
             margin-bottom: 35px;
         }
 
-        .logo {
-            display: inline-block;
-            font-size: 38px;
-            margin-bottom: 10px;
-        }
+        .logo { display: inline-block; font-size: 38px; margin-bottom: 10px; }
 
         .tag {
             display: inline-block;
@@ -48,11 +41,7 @@
             margin-bottom: 12px;
         }
 
-        .header h1 {
-            color: #302b78;
-            font-size: 34px;
-            margin: 8px 0;
-        }
+        .header h1 { color: #302b78; font-size: 34px; margin: 8px 0; }
 
         .header p {
             color: #707795;
@@ -68,11 +57,7 @@
             border: 1px solid rgba(255, 255, 255, 0.9);
         }
 
-        .chat-box h2 {
-            color: #37317e;
-            margin-top: 0;
-            font-size: 22px;
-        }
+        .chat-box h2 { color: #37317e; margin-top: 0; font-size: 22px; }
 
         .helper-text {
             color: #858ba3;
@@ -125,11 +110,8 @@
             transform: none;
             box-shadow: none;
         }
-        .button-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+
+        .button-group { display: flex; gap: 12px; flex-wrap: wrap; }
 
         .clear-button {
             background: #eef0ff;
@@ -138,10 +120,7 @@
             border: 1px solid #dcdafa;
         }
 
-        .clear-button:hover {
-            background: #e1dfff;
-            box-shadow: none;
-        }
+        .clear-button:hover { background: #e1dfff; box-shadow: none; }
 
         .status {
             margin-top: 18px;
@@ -172,11 +151,36 @@
             animation: spin 0.8s linear infinite;
         }
 
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .upload-box {
+            margin-bottom: 28px;
+            padding: 22px;
+            background: #fafaff;
+            border: 1.5px dashed #c9c5f2;
+            border-radius: 14px;
         }
+
+        .upload-box h3 { color: #37317e; margin: 0 0 8px; }
+
+        .upload-box p {
+            color: #858ba3;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 14px;
+        }
+
+        .file-input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe1f5;
+            border-radius: 9px;
+            background: white;
+            color: #626982;
+        }
+
+        .upload-button { margin-top: 12px; }
 
         .answer-box {
             margin-top: 30px;
@@ -187,11 +191,7 @@
             display: none;
         }
 
-        .answer-box h3 {
-            color: #37317e;
-            margin-top: 0;
-            font-size: 19px;
-        }
+        .answer-box h3 { color: #37317e; margin-top: 0; font-size: 19px; }
 
         #answer {
             color: #444b65;
@@ -217,6 +217,31 @@
             color: #626982;
         }
 
+        .history-box {
+            margin-top: 25px;
+            padding: 22px;
+            background: #ffffff;
+            border: 1px solid #e5e3ff;
+            border-radius: 14px;
+        }
+
+        .history-box h3 { color: #37317e; margin-top: 0; }
+
+        .history-item {
+            padding: 12px 14px;
+            margin-top: 10px;
+            background: #f5f4ff;
+            border-radius: 9px;
+            color: #5146b8;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .history-item:hover { background: #e9e7ff; }
+
+        .empty-history { color: #9298ad; font-size: 14px; }
+
         .footer {
             text-align: center;
             margin-top: 25px;
@@ -225,57 +250,14 @@
         }
 
         @media (max-width: 600px) {
-            .container {
-                margin: 20px auto;
-                padding: 15px;
-            }
-
-            .chat-box {
-                padding: 22px;
-            }
-
-            .header h1 {
-                font-size: 27px;
-            }
-        }
-
-            .history-box {
-                margin-top: 25px;
-                padding: 22px;
-                background: #ffffff;
-                border: 1px solid #e5e3ff;
-                border-radius: 14px;
-        }
-
-            .history-box h3 {
-                color: #37317e;
-                margin-top: 0;
-        }
-
-            .history-item {
-                padding: 12px 14px;
-                margin-top: 10px;
-                background: #f5f4ff;
-                border-radius: 9px;
-                color: #5146b8;
-                cursor: pointer;
-                font-size: 14px;
-                transition: 0.2s;
-        }
-
-            .history-item:hover {
-                background: #e9e7ff;
-            }
-
-            .empty-history {
-                color: #9298ad;
-                font-size: 14px;
+            .container { margin: 20px auto; padding: 15px; }
+            .chat-box { padding: 22px; }
+            .header h1 { font-size: 27px; }
         }
     </style>
 </head>
 
 <body>
-
     <div class="container">
 
         <div class="header">
@@ -284,10 +266,33 @@
             <span class="tag">AI POWERED RESEARCH</span>
             <h1>AI Research Assistant</h1>
             <p>Your personal AI assistant for exploring documents.<br>
-            Ask questions and discover answers from your PDF knowledge base.</p>
+                Ask questions and discover answers from your PDF knowledge base.</p>
         </div>
 
         <div class="chat-box">
+
+            <section class="upload-box">
+                <h3>📄 Upload a PDF</h3>
+                <p>Select a PDF document (maximum 10 MB). After it is uploaded and indexed, you can ask questions about it below.</p>
+
+                <input
+                    type="file"
+                    id="pdfFile"
+                    class="file-input"
+                    accept=".pdf,application/pdf"
+                >
+
+                <button
+                    type="button"
+                    id="uploadButton"
+                    class="upload-button"
+                    onclick="uploadPDF()"
+                >
+                    ⬆️ Upload PDF
+                </button>
+
+                <p id="uploadStatus" class="status" aria-live="polite"></p>
+            </section>
 
             <h2>✨ Ask Your AI Assistant</h2>
             <p class="helper-text">
@@ -299,8 +304,6 @@
                 placeholder="Example: What is an AI agent?"
             ></textarea>
 
-            
-
             <div class="button-group">
                 <button id="askButton" onclick="askQuestion()">
                     ✨ Ask AI
@@ -311,7 +314,7 @@
                 </button>
             </div>
 
-            <p id="status" class="status"></p>
+            <p id="status" class="status" aria-live="polite"></p>
 
             <div id="loading" class="loading">
                 <div class="spinner"></div>
@@ -319,26 +322,20 @@
             </div>
 
             <div id="answerBox" class="answer-box">
-
                 <h3>💡 AI Generated Answer</h3>
-
                 <p id="answer"></p>
 
                 <div class="sources">
                     <strong>📚 Reference Documents</strong>
                     <div id="sources"></div>
                 </div>
-
             </div>
 
             <div class="history-box">
-
                 <h3>🕘 Recent Questions</h3>
-
                 <div id="historyList">
-                    <p class="empty-history">
-                    Your previous questions will appear here.
-                </p>
+                    <p class="empty-history">Your previous questions will appear here.</p>
+                </div>
             </div>
 
         </div>
@@ -346,14 +343,73 @@
         <div class="footer">
             Built with Python, FastAPI, OpenAI and Retrieval-Augmented Generation (RAG)
         </div>
-
     </div>
 
     <script>
-
         let conversationHistory = [];
-        async function askQuestion() {
 
+        async function uploadPDF() {
+            const fileInput = document.getElementById("pdfFile");
+            const uploadButton = document.getElementById("uploadButton");
+            const uploadStatus = document.getElementById("uploadStatus");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                uploadStatus.textContent = "Please select a PDF file first.";
+                return;
+            }
+
+            const isPdf = file.type === "application/pdf" ||
+                file.name.toLowerCase().endsWith(".pdf");
+
+            if (!isPdf) {
+                uploadStatus.textContent = "Only PDF files are allowed.";
+                return;
+            }
+
+            const maxFileSize = 10 * 1024 * 1024;
+            if (file.size > maxFileSize) {
+                uploadStatus.textContent = "The PDF must be 10 MB or smaller.";
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            uploadButton.disabled = true;
+            uploadButton.textContent = "Uploading...";
+            uploadStatus.textContent = "Uploading and indexing your PDF. Please wait...";
+
+            try {
+                const response = await fetch("/upload", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    const detail = typeof data.detail === "string"
+                        ? data.detail
+                        : "The PDF could not be uploaded.";
+                    throw new Error(detail);
+                }
+
+                uploadStatus.textContent =
+                    "✓ " + data.message +
+                    " File: " + data.filename +
+                    ". Chunks created: " + data.chunks_created + ".";
+
+                fileInput.value = "";
+            } catch (error) {
+                uploadStatus.textContent = "Upload error: " + error.message;
+            } finally {
+                uploadButton.disabled = false;
+                uploadButton.textContent = "⬆️ Upload PDF";
+            }
+        }
+
+        async function askQuestion() {
             const questionInput = document.getElementById("question");
             const askButton = document.getElementById("askButton");
             const status = document.getElementById("status");
@@ -374,15 +430,10 @@
             answerBox.style.display = "none";
 
             try {
-
                 const response = await fetch("/ask", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        question: question
-                    })
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question: question })
                 });
 
                 const data = await response.json();
@@ -397,129 +448,84 @@
                 sourcesContainer.innerHTML = "";
 
                 data.sources.forEach(source => {
-
                     const sourceItem = document.createElement("div");
                     sourceItem.className = "source-item";
-
                     sourceItem.textContent =
                         "📄 " + source.document + " — Page " + source.page;
-
                     sourcesContainer.appendChild(sourceItem);
-
                 });
 
                 answerBox.style.display = "block";
 
-                // Save this conversation
                 conversationHistory.unshift({
                     question: question,
                     answer: data.answer,
                     sources: data.sources
-            });
+                });
 
-            // Update the history section
-            displayHistory();
-
+                displayHistory();
                 status.textContent = "✓ Answer generated successfully!";
 
             } catch (error) {
-
                 status.textContent = "Error: " + error.message;
-
             } finally {
-
-                await new Promise(resolve => setTimeout(resolve, 1000));
-
                 askButton.disabled = false;
                 askButton.textContent = "✨ Ask AI";
                 loading.style.display = "none";
-
             }
         }
 
         function clearChat() {
-
             document.getElementById("question").value = "";
-
             document.getElementById("answer").textContent = "";
-
             document.getElementById("sources").innerHTML = "";
-
             document.getElementById("answerBox").style.display = "none";
-
             document.getElementById("status").textContent = "";
-
             document.getElementById("loading").style.display = "none";
         }
 
-
-
-
         function displayHistory() {
-
             const historyList = document.getElementById("historyList");
-
             historyList.innerHTML = "";
 
             if (conversationHistory.length === 0) {
                 historyList.innerHTML =
-                '<p class="empty-history">Your previous questions will appear here.</p>';
-            return;
+                    '<p class="empty-history">Your previous questions will appear here.</p>';
+                return;
             }
 
             conversationHistory.forEach((item, index) => {
-
-            const historyItem = document.createElement("div");
-
-            historyItem.className = "history-item";
-
-            historyItem.textContent = "💬 " + item.question;
-
-            historyItem.onclick = function () {
-            showPreviousAnswer(index);
-        };
-
-            historyList.appendChild(historyItem);
-
-    });
-}
+                const historyItem = document.createElement("div");
+                historyItem.className = "history-item";
+                historyItem.textContent = "💬 " + item.question;
+                historyItem.onclick = function () {
+                    showPreviousAnswer(index);
+                };
+                historyList.appendChild(historyItem);
+            });
+        }
 
         function showPreviousAnswer(index) {
-
             const item = conversationHistory[index];
 
             document.getElementById("question").value = item.question;
-
             document.getElementById("answer").textContent = item.answer;
 
             const sourcesContainer = document.getElementById("sources");
-
             sourcesContainer.innerHTML = "";
 
             item.sources.forEach(source => {
+                const sourceItem = document.createElement("div");
+                sourceItem.className = "source-item";
+                sourceItem.textContent =
+                    "📄 " + source.document + " — Page " + source.page;
+                sourcesContainer.appendChild(sourceItem);
+            });
 
-            const sourceItem = document.createElement("div");
-
-            sourceItem.className = "source-item";
-
-            sourceItem.textContent =
-            "📄 " + source.document + " — Page " + source.page;
-
-            sourcesContainer.appendChild(sourceItem);
-
-        });
-
-        document.getElementById("answerBox").style.display = "block";
-
-        document.getElementById("status").textContent =
-        "Previous answer restored successfully!";
-
-}
+            document.getElementById("answerBox").style.display = "block";
+            document.getElementById("status").textContent =
+                "Previous answer restored successfully!";
+        }
     </script>
-
 </body>
 </html>
-
-</html>
-
-

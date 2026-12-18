@@ -21,14 +21,16 @@ PDF_PATH = PROJECT_ROOT / "documents" / "AI_Research_Assistant_Sample_Guide.pdf"
 CACHE_PATH = PROJECT_ROOT / "documents" / "chunk_embeddings.json"
 
 
-def create_embeddings(chunks):
-    """Create embeddings for chunk text and cache them locally."""
+
+def create_embeddings(chunks, use_cache=True):
+    """Create embeddings for document chunks and optionally cache them."""
 
     chunks_hash = hashlib.sha256(
         json.dumps(chunks, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
-    if CACHE_PATH.exists():
+    # Check existing cache only when enabled
+    if use_cache and CACHE_PATH.exists():
         with open(CACHE_PATH, "r", encoding="utf-8") as file:
             cached_data = json.load(file)
 
@@ -47,18 +49,23 @@ def create_embeddings(chunks):
 
     embeddings = [item.embedding for item in response.data]
 
-    with open(CACHE_PATH, "w", encoding="utf-8") as file:
-        json.dump(
-            {
-                "chunks_hash": chunks_hash,
-                "embeddings": embeddings
-            },
-            file
-        )
+    # Save cache only when enabled
+    if use_cache:
+        with open(CACHE_PATH, "w", encoding="utf-8") as file:
+            json.dump(
+                {
+                    "chunks_hash": chunks_hash,
+                    "embeddings": embeddings
+                },
+                file
+            )
 
-    print("Embeddings created and saved.")
+        print("Embeddings created and saved.")
+    else:
+        print("New embeddings created without changing the existing cache.")
 
     return np.array(embeddings)
+
 
 
 def retrieve_relevant_chunks(question, chunks, embeddings, top_k=3):
